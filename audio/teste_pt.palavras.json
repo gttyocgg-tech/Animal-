@@ -1,0 +1,92 @@
+[
+  {
+    "palavra": "Olá,",
+    "inicio": 0.031,
+    "fim": 0.372
+  },
+  {
+    "palavra": "esse",
+    "inicio": 0.593,
+    "fim": 0.853
+  },
+  {
+    "palavra": "é",
+    "inicio": 0.914,
+    "fim": 0.994
+  },
+  {
+    "palavra": "um",
+    "inicio": 1.054,
+    "fim": 1.134
+  },
+  {
+    "palavra": "teste",
+    "inicio": 1.214,
+    "fim": 1.535
+  },
+  {
+    "palavra": "de",
+    "inicio": 1.576,
+    "fim": 1.656
+  },
+  {
+    "palavra": "transcrição",
+    "inicio": 1.736,
+    "fim": 2.538
+  },
+  {
+    "palavra": "em",
+    "inicio": 2.599,
+    "fim": 2.699
+  },
+  {
+    "palavra": "português",
+    "inicio": 2.819,
+    "fim": 3.501
+  },
+  {
+    "palavra": "do",
+    "inicio": 3.541,
+    "fim": 3.662
+  },
+  {
+    "palavra": "Brasil.",
+    "inicio": 3.702,
+    "fim": 4.304
+  },
+  {
+    "palavra": "Cada",
+    "inicio": 4.705,
+    "fim": 5.006
+  },
+  {
+    "palavra": "palavra",
+    "inicio": 5.066,
+    "fim": 5.607
+  },
+  {
+    "palavra": "deve",
+    "inicio": 5.688,
+    "fim": 5.928
+  },
+  {
+    "palavra": "ter",
+    "inicio": 5.989,
+    "fim": 6.089
+  },
+  {
+    "palavra": "dílice,",
+    "inicio": 6.129,
+    "fim": 6.59
+  },
+  {
+    "palavra": "we",
+    "inicio": 6.61,
+    "fim": 6.691
+  },
+  {
+    "palavra": "think.",
+    "inicio": 6.711,
+    "fim": 7.473
+  }
+]

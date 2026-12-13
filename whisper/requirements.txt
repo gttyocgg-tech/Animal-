@@ -1,0 +1,4 @@
+faster-whisper==1.2.1
+nltk==3.10.4
+torch==2.8.0
+whisperx==3.8.6
