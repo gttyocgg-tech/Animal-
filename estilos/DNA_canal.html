@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA do canal NOWBORN</title>
+<style>
+:root{
+  --bg:#f5f3ee; --surface:#ffffff; --surface2:#ece9e1; --ink:#1b2430; --muted:#5d6877; --line:#d9d4c8;
+  --accent:#c2410c; --accent2:#0e7490; --good:#15803d; --warn:#a16207; --bad:#b91c1c;
+  --c1:#0e7490; --c2:#c2410c; --c3:#6d28d9; --c4:#15803d; --c5:#a16207; --c6:#be185d;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1319; --surface:#141d26; --surface2:#1b2733; --ink:#e8edf2; --muted:#9aa8b6; --line:#27384a;
+    --accent:#fb923c; --accent2:#22d3ee; --good:#4ade80; --warn:#facc15; --bad:#f87171;
+    --c1:#22d3ee; --c2:#fb923c; --c3:#a78bfa; --c4:#4ade80; --c5:#facc15; --c6:#f472b6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1319; --surface:#141d26; --surface2:#1b2733; --ink:#e8edf2; --muted:#9aa8b6; --line:#27384a;
+  --accent:#fb923c; --accent2:#22d3ee; --good:#4ade80; --warn:#facc15; --bad:#f87171;
+  --c1:#22d3ee; --c2:#fb923c; --c3:#a78bfa; --c4:#4ade80; --c5:#facc15; --c6:#f472b6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.hero{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:8px 0 12px;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+nav.toc a:hover{color:var(--ink);border-color:var(--line)}
+section{padding:44px 0 8px}
+h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 6px;letter-spacing:-.01em}
+h2 .n{color:var(--accent);margin-right:8px;font-variant-numeric:tabular-nums}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0 0 20px;max-width:780px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .v{font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:13px;margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.tag.ok{color:var(--good)} .tag.no{color:var(--bad)} .tag.w{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;border-radius:12px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+ul.clean{list-style:none;padding:0;margin:8px 0}
+ul.clean li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+ul.no li::before{background:var(--bad)}
+ul.yes li::before{background:var(--good)}
+.rule{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rule b.num{flex:0 0 34px;color:var(--accent);font-variant-numeric:tabular-nums}
+.rule:last-child{border-bottom:0}
+.callout{border-left:4px solid var(--accent);background:var(--surface2);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.callout.warn{border-color:var(--warn)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+code{background:var(--surface2);padding:1px 6px;border-radius:6px;font-size:.92em}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+.btn{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;position:absolute;right:16px;top:16px}
+.hero .wrap{position:relative}
+.bar{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:5px}
+@media (max-width:560px){th,td{padding:7px 6px;font-size:13.5px}.stat .v{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <button class="btn" id="theme" type="button" aria-label="Alternar tema claro/escuro">Tema</button>
+    <div class="eyebrow">Engenharia reversa · @now_born</div>
+    <h1>DNA do canal NOWBORN</h1>
+    <p class="lead">Tudo o que mede e define o formato "E se [criatura] nascesse hoje?": roteiro, ritmo, imagem, câmera, luz, som, título, capa e temas. Feito para você criar <b>o mesmo tipo de vídeo com temas e estilo seus</b>, nunca uma cópia.</p>
+    <div class="grid g6" style="margin-top:26px">
+      <div class="card stat"><div class="v">10:30</div><div class="l">duração típica (10:12–11:52)</div></div>
+      <div class="card stat"><div class="v">1 / dia</div><div class="l">cadência, sem Shorts</div></div>
+      <div class="card stat"><div class="v">168</div><div class="l">palavras por minuto na narração</div></div>
+      <div class="card stat"><div class="v">8,6</div><div class="l">palavras por frase (média)</div></div>
+      <div class="card stat"><div class="v">18</div><div class="l">cortes por minuto (fase 3D)</div></div>
+      <div class="card stat"><div class="v">−14</div><div class="l">LUFS, sem silêncio</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Seções"><div class="wrap">
+  <a href="#canal">Canal</a><a href="#titulo">Título e capa</a><a href="#molde">Molde do roteiro</a><a href="#tempos">Tempos</a><a href="#gancho">Gancho</a><a href="#virada">Virada</a><a href="#final">Final</a><a href="#frases">Frases e palavras</a><a href="#visual">Visual</a><a href="#camera">Câmera e cortes</a><a href="#luz">Luz e cor</a><a href="#som">Som</a><a href="#grafico">Gráficos</a><a href="#temas">Temas</a><a href="#regras">Regras</a><a href="#producao">Produção</a><a href="#limites">Limites</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="canal">
+  <h2><span class="n">01</span>O canal em números</h2>
+  <p class="sub">Dados do vidIQ em 13/12/2026. O canal foi criado em 17/11/2026 e cresceu de 0 a 5,4 mil inscritos e 2,2 milhões de views em cerca de duas semanas, publicando um vídeo por dia.</p>
+  <div class="grid g3">
+    <div class="card stat"><div class="v">5,4 mil</div><div class="l">inscritos</div></div>
+    <div class="card stat"><div class="v">2,23 mi</div><div class="l">views totais</div></div>
+    <div class="card stat"><div class="v">15</div><div class="l">vídeos (14 no formato + 1 fora do formato)</div></div>
+  </div>
+  <h3>Views por vídeo</h3>
+  <div class="chart"><div id="chart-views"></div></div>
+  <div class="callout"><b>O que mais vende:</b> criaturas famosas contra um animal moderno reconhecível (Deinosuchus × jacaré, Livyatan × orca, Titanoboa × onça, Megalodon × orca) fazem 170–770 mil views. Animais menos conhecidos ficam em 25–55 mil. Os vídeos de 10–12/12 ainda estão acumulando.</div>
+  <p class="sub">Nenhum Short. O canal tem um vídeo fora do formato (3 minutos, 8 mil views), que não faz parte do DNA.</p>
+</section>
+
+<section id="titulo">
+  <h2><span class="n">02</span>Título, capa e descrição</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">Título</h3>
+      <ul class="clean">
+        <li>Molde único: <code>What If a [CRIATURA] Was Born Today?</code>, troca só o nome.</li>
+        <li>Pergunta no pretérito, sem clique-isca, sem emoji, sem maiúsculas.</li>
+        <li>Nome científico ou popular do animal, sempre reconhecível.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Capa</h3>
+      <ul class="clean">
+        <li><b>Imagem de câmera de trilha noturna</b>, preto e branco, com carimbo (<code>CAM 02 · temperatura · hora</code>).</li>
+        <li>A criatura gigante ao lado de um animal moderno que a gente conhece.</li>
+        <li><b>2 palavras</b> em caixa alta vermelha com contorno branco (uma pergunta ou frase curta de tensão).</li>
+        <li>A capa não usa a mesma arte do vídeo.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:14px">Descrição e capítulos: não usa capítulos com marcação de tempo e não há cartela de patrocínio nos vídeos.</p>
+</section>
+
+<section id="molde">
+  <h2><span class="n">03</span>O molde do roteiro</h2>
+  <p class="sub">Medido nas transcrições completas dos 5 vídeos mais vistos. Tudo que está abaixo é estrutura: nenhuma frase deles aparece aqui.</p>
+  <div class="grid g3">
+    <div class="card"><span class="tag">1</span> <b>Gancho no presente</b><br><span style="color:var(--muted)">Lugar real + situação estranha. Até 16 s.</span></div>
+    <div class="card"><span class="tag">2</span> <b>Você nasce</b><br><span style="color:var(--muted)">Espécie, quando sumiu, tamanho comparado a um objeto.</span></div>
+    <div class="card"><span class="tag">3</span> <b>Idades e perigos</b><br><span style="color:var(--muted)">5 a 7 marcos de idade. Cada um traz um perigo novo.</span></div>
+    <div class="card"><span class="tag">4</span> <b>Três regras</b><br><span style="color:var(--muted)">Cada regra nasce de um quase-fim. Só até 66% do vídeo.</span></div>
+    <div class="card"><span class="tag">5</span> <b>Rival com nome</b><br><span style="color:var(--muted)">Marca física, derrota no meio, revanche perto do fim.</span></div>
+    <div class="card"><span class="tag">6</span> <b>Mistério + eco + pergunta</b><br><span style="color:var(--muted)">"Ninguém sabe", cena inicial com final trocado, pergunta fixa.</span></div>
+  </div>
+  <h3>Mapa das 8 partes (vídeo de 10:30)</h3>
+  <div class="chart"><div id="chart-parts"></div></div>
+  <div class="scroll"><table style="margin-top:12px">
+    <thead><tr><th>#</th><th>Parte</th><th class="num">Começa</th><th class="num">Dura</th><th>O que entrega</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Gancho (cena de hoje)</td><td class="num">0:00</td><td class="num">15–16 s</td><td>Lugar real, situação estranha, sem explicar</td></tr>
+      <tr><td>2</td><td>Nascimento e escala</td><td class="num">~0:16</td><td class="num">30–45 s</td><td>Você nasceu; espécie; quando sumiu; tamanho em objeto comum</td></tr>
+      <tr><td>3</td><td>Primeiros anos (você é presa)</td><td class="num">~1:00</td><td class="num">~2,5 min</td><td>2 perigos pequenos; Regra 1</td></tr>
+      <tr><td>4</td><td>Meio: rival e primeira derrota</td><td class="num">~3:30</td><td class="num">~3 min</td><td>Rival com marca física; Regras 2 e 3</td></tr>
+      <tr><td>5</td><td>Maturidade</td><td class="num">~6:30</td><td class="num">~2 min</td><td>Você é enorme; cenas com gente; fatos de escala</td></tr>
+      <tr><td>6</td><td>Virada: revanche</td><td class="num">~8:30</td><td class="num">~1 min</td><td>O rival volta e você vence sem matar</td></tr>
+      <tr><td>7</td><td>Mistério</td><td class="num">~9:30</td><td class="num">~30 s</td><td>"Ninguém sabe": 2–3 dúvidas reais da ciência</td></tr>
+      <tr><td>8</td><td>Eco + pergunta</td><td class="num">~10:00</td><td class="num">10–30 s</td><td>Repete a cena 1 com final trocado; pede o próximo bicho</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tempos">
+  <h2><span class="n">04</span>Onde cada marco cai</h2>
+  <p class="sub">Linha do tempo real dos 5 vídeos mais vistos, em % da duração. Regras 1, 2 e 3 ficam todas nos primeiros dois terços; a virada fica entre 79% e 84%; o "ninguém sabe" entre 90% e 93%.</p>
+  <div class="chart"><div class="scroll"><div id="chart-timeline" style="min-width:720px"></div></div>
+    <div class="legend" id="legend-timeline"></div>
+  </div>
+  <div class="scroll"><table style="margin-top:14px">
+    <thead><tr><th>Vídeo</th><th class="num">Duração</th><th class="num">Nasce</th><th class="num">Regra 1</th><th class="num">Regra 2</th><th class="num">Regra 3</th><th class="num">Rival entra</th><th class="num">Ponto baixo</th><th class="num">Virada</th><th class="num">Ninguém sabe</th><th class="num">Eco</th><th class="num">Pergunta</th></tr></thead>
+    <tbody id="tbl-times"></tbody>
+  </table></div>
+  <p class="sub" style="margin-top:10px">Tempos lidos nas transcrições com marcação de tempo (precisão de ±5 s). O Titanoboa tem duas revanches: a primeira contra a onça (68%, a que está na tabela) e uma segunda contra o jacaré negro (79%), então ele é o único que antecipa a virada.</p>
+</section>
+
+<section id="gancho">
+  <h2><span class="n">05</span>Os primeiros 15 segundos</h2>
+  <div class="grid g3">
+    <div class="card stat"><div class="v">4–6</div><div class="l">frases nos 15 s iniciais</div></div>
+    <div class="card stat"><div class="v">40–45</div><div class="l">palavras nos 15 s iniciais</div></div>
+    <div class="card stat"><div class="v">12–25 s</div><div class="l">até "você nasce"</div></div>
+  </div>
+  <h3>Fórmula (idêntica nos 5)</h3>
+  <ol class="clean" style="padding-left:0;list-style:none">
+    <li><b>1. Cena de hoje, num lugar real e nomeado</b>, com algo em andamento.</li>
+    <li><b>2. Um detalhe que não encaixa</b> (algo que não devia estar ali ou não tem explicação).</li>
+    <li><b>3. Uma frase que liga a cena à espécie extinta</b> (o que "nenhum animal vivo faz" ou "ninguém sabe").</li>
+    <li><b>4. Corte para o nascimento</b>: "você nasce", sem apresentação do canal.</li>
+  </ol>
+  <h3>Como cada um abre (só a estrutura)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Vídeo</th><th>Cena de hoje</th><th>O detalhe estranho</th><th class="num">Nasce</th></tr></thead>
+    <tbody>
+      <tr><td>Deinosuchus</td><td>Um animal moderno marca território na água</td><td>A frase seguinte diz que ele está errado</td><td class="num">0:16</td></tr>
+      <tr><td>Livyatan</td><td>Uma família de baleias sustenta uma cria no ar</td><td>A cria não é delas e tem dentes onde não deveria</td><td class="num">0:12</td></tr>
+      <tr><td>Titanoboa</td><td>Pessoas num rio seguram uma pele vazia</td><td>Nenhum animal vivo chega a esse comprimento</td><td class="num">0:22</td></tr>
+      <tr><td>Megalodon</td><td>Duas predadoras fogem pela costa</td><td>Nada vivo as faria correr; "você vai"</td><td class="num">0:16</td></tr>
+      <tr><td>Vasuki</td><td>Uma câmera-armadilha dispara 90 vezes seguidas</td><td>Todas as fotos mostram um corpo sem cabeça nem cauda</td><td class="num">0:22</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><b>O gancho usa frases um pouco mais longas:</b> média de 9–12 palavras nas aberturas dos quatro vídeos medidos, contra 8,6 no Deinosuchus inteiro; o pico de abertura é de 16–21 palavras. No vídeo todo só 1% das frases passa de 20.</div>
+</section>
+
+<section id="virada">
+  <h2><span class="n">06</span>Onde entra a virada e a surpresa</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">Virada: a revanche (79–84%)</h3>
+      <ul class="clean">
+        <li>O rival volta depois de anos de crescimento.</li>
+        <li>O herói <b>usa as 3 regras</b> (aplicadas, quebradas de propósito ou viradas do avesso).</li>
+        <li>Vence em 30–60 s <b>sem matar</b>. O rival vai embora e não volta.</li>
+        <li>Fecha com uma frase seca, sem comemoração.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Surpresas menores</h3>
+      <ul class="clean">
+        <li><b>Gancho:</b> a cena estranha do início se revela "sua".</li>
+        <li><b>~25–50%:</b> um humano pequeno (criança, guia, pescador) vê o bicho e ninguém acredita.</li>
+        <li><b>90–93%:</b> o "ninguém sabe" muda a pergunta final: o espectador sai com uma dúvida real.</li>
+        <li><b>Final:</b> o eco com a última frase trocada.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Rival, em todos os vídeos</h3>
+  <ul class="clean">
+    <li>Entra entre <b>14% e 46%</b> do vídeo; tem <b>nome ou apelido e uma marca física</b>.</li>
+    <li>Humilha ou vence o herói entre <b>31% e 61%</b>.</li>
+    <li>É sempre <b>um animal de hoje</b>, do lugar onde o vídeo acontece.</li>
+  </ul>
+</section>
+
+<section id="final">
+  <h2><span class="n">07</span>Como termina e como pede inscrição</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">Final (10–30 s)</h3>
+      <ol class="clean" style="list-style:none;padding:0">
+        <li><b>1.</b> "Ninguém sabe" com 2–3 dúvidas reais (tamanho máximo, parentesco, função de uma parte do corpo).</li>
+        <li><b>2.</b> <b>Eco:</b> repete a cena do gancho com a última frase trocada (quem faz a ação agora é você).</li>
+        <li><b>3.</b> <b>Pergunta fixa</b> pedindo qual criatura nasce a seguir.</li>
+        <li><b>4.</b> Fade-out de música de 3–4 s; tela final com silhuetas dos candidatos.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Pedido de inscrição</h3>
+      <p><span class="tag no">na voz: nunca</span> <span class="tag ok">na tela: sim</span></p>
+      <ul class="clean">
+        <li>Nos 5 roteiros <b>não existe</b> "inscreva-se", "curta" ou "sininho".</li>
+        <li>O único pedido falado é a pergunta pelo <b>próximo bicho</b>; ela alimenta o calendário.</li>
+        <li>A tela final do Spinosaurus (no seu Drive) mostra os botões <b>Comentar · Curtir · Inscrito</b> sobre um ovo; nos outros vídeos a tela final traz a pergunta "qual criatura deve nascer a seguir?" com silhuetas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="frases">
+  <h2><span class="n">08</span>Frases, palavras e clichês</h2>
+  <p class="sub">Contagem feita no texto inteiro do Deinosuchus (1.760 palavras, 205 frases) e conferida nas aberturas dos outros quatro.</p>
+  <div class="grid g3">
+    <div class="card stat"><div class="v">8,6</div><div class="l">palavras por frase (média); mediana 8</div></div>
+    <div class="card stat"><div class="v">31%</div><div class="l">das frases têm até 6 palavras</div></div>
+    <div class="card stat"><div class="v">1%</div><div class="l">passa de 20 palavras (máx. 26)</div></div>
+    <div class="card stat"><div class="v">7,2</div><div class="l">"você/seu" a cada 100 palavras</div></div>
+    <div class="card stat"><div class="v">1,8</div><div class="l">números a cada 100 palavras</div></div>
+    <div class="card stat"><div class="v">168</div><div class="l">palavras por minuto</div></div>
+  </div>
+  <h3>Distribuição do tamanho das frases</h3>
+  <div class="chart"><div id="chart-sent"></div></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3 style="margin-top:0">Estilo</h3>
+      <ul class="clean yes">
+        <li>2ª pessoa, presente: "você", sempre.</li>
+        <li>Frase curta, ponto final, outra frase curta.</li>
+        <li>Tamanho sempre por comparação doméstica.</li>
+        <li>Um fato checável por parágrafo.</li>
+        <li>Humor seco de uma linha.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Palavras proibidas (o canal não usa nenhuma)</h3>
+      <ul class="clean no">
+        <li><b>Superlativos vazios:</b> incrível, impressionante, assustador, insano, épico, chocante.</li>
+        <li><b>Chamadas:</b> galera, pessoal, bem-vindos, hoje vamos ver, neste vídeo.</li>
+        <li><b>Pedidos na voz:</b> inscreva-se, deixe o like, ative o sininho.</li>
+        <li><b>Convites:</b> imagine, sabia que, você não vai acreditar.</li>
+        <li><b>Mata-ritmo:</b> literalmente, basicamente, tipo, né, bom.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="visual">
+  <h2><span class="n">09</span>DNA visual: duas fases</h2>
+  <p class="sub">Medido em 10 vídeos do seu Drive (105 minutos), um quadro por segundo. O canal mudou de 2D plano para 3D estilizado; o alvo de réplica é o 3D, que é o mais recente.</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag w">Fase 1</span> <b>2D plano</b> (Dragon, Leviathan, Unicorn)
+      <ul class="clean">
+        <li>24 fps; cenário em camadas com paralaxe lento; céu em degradê; sol com brilho.</li>
+        <li>Humanos como bonecos de palito; animais cartunescos de linha limpa.</li>
+        <li>Legenda palavra a palavra no terço inferior.</li>
+        <li>Escuro, saturado, vinheta forte.</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--accent)">
+      <span class="tag ok">Fase 2 · alvo</span> <b>3D estilizado</b> (os outros 7)
+      <ul class="clean">
+        <li>30 fps; cenário e bicho em render tipo jogo; raios de sol; reflexos na água.</li>
+        <li>Humanos como bonecos coloridos simples (só para dar escala).</li>
+        <li>Marca d'água no canto; rótulos de idade e de lugar.</li>
+        <li>Mais claro, menos saturado, sem vinheta.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Elementos que aparecem em quase todo vídeo</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Elemento</th><th>Onde</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td>Título "WHAT IF A … WAS BORN TODAY?"</td><td>Canto superior esquerdo, 1º plano</td><td>Identifica o tema sem tirar a cena</td></tr>
+      <tr><td>Rótulo de idade + tamanho</td><td>Superior direito</td><td>Marca cada salto no tempo e a escala</td></tr>
+      <tr><td>Rótulo de local</td><td>Inferior esquerdo (local · estado · país)</td><td>Ancorar no mundo real</td></tr>
+      <tr><td>Etiqueta do animal em cena</td><td>Tarja pequena sobre o bicho</td><td>Dar nome ao rival ou à presa</td></tr>
+      <tr><td>Régua / cota ("7 M")</td><td>Ao lado do animal</td><td>Comparar tamanho</td></tr>
+      <tr><td>Cartão "SURVIVAL TEST"</td><td>Tela cheia, fundo limpo</td><td>Barras de tamanho, velocidade, armas</td></tr>
+      <tr><td>Placar, contador, ícones</td><td>Tela cheia, fundo claro</td><td>Ovos, taxa de sobrevivência, comparações</td></tr>
+      <tr><td>Jornais, mapas, anos grandes</td><td>Inserts curtos</td><td>Provar o fato do mundo real</td></tr>
+      <tr><td>Marca d'água @now_born</td><td>Canto inferior direito</td><td>Identidade</td></tr>
+      <tr><td>Tela final com 3 silhuetas e "?"</td><td>Últimos segundos</td><td>Alimentar a pergunta pelo próximo bicho</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="camera">
+  <h2><span class="n">10</span>Câmera e cortes</h2>
+  <div class="grid g3">
+    <div class="card stat"><div class="v">3,3 s</div><div class="l">plano médio (3D); 5,5 s no 2D</div></div>
+    <div class="card stat"><div class="v">18,3</div><div class="l">cortes por minuto (3D); 10,9 no 2D</div></div>
+    <div class="card stat"><div class="v">≈190</div><div class="l">cortes em um vídeo de 10:30 (3D)</div></div>
+  </div>
+  <h3>Cortes por minuto em cada vídeo</h3>
+  <div class="chart"><div id="chart-cuts"></div><div class="legend"><span><i style="background:var(--c2)"></i>Fase 2D</span><span><i style="background:var(--c1)"></i>Fase 3D</span></div></div>
+  <h3>Para onde a câmera vai (% do tempo)</h3>
+  <div class="chart"><div id="chart-cam"></div>
+    <div class="legend"><span><i style="background:var(--c1)"></i>Pan / tilt</span><span><i style="background:var(--c2)"></i>Zoom in</span><span><i style="background:var(--c3)"></i>Zoom out</span><span><i style="background:var(--c5)"></i>Parada</span></div></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3 style="margin-top:0">Ritmo</h3>
+      <ul class="clean">
+        <li>Plano o vídeo inteiro: 15–31 cortes a cada 1/10 do vídeo (≈ 62 s), sem pico no meio.</li>
+        <li>Abertura: 7–11 cortes nos 30 primeiros segundos. Fecho: 4–9.</li>
+        <li>Plano mais curto: 0,1–0,9 s (inserts); mais longo: 14–44 s (infográfico ou câmera lenta).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Planos que se repetem</h3>
+      <ul class="clean">
+        <li>Plano aberto de paisagem ao amanhecer.</li>
+        <li><b>Plano de escala:</b> o bicho ao lado de objeto, pessoa ou animal moderno, com cota.</li>
+        <li>Câmera subjetiva baixa, na altura do bicho.</li>
+        <li>Plongée ou mapa visto de cima.</li>
+        <li>Inserts em close: olho, dente, pegada, ovo.</li>
+        <li>Cartão-infográfico em fundo liso.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="luz">
+  <h2><span class="n">11</span>Luz, sombra e cor</h2>
+  <div class="chart"><div id="chart-light"></div><div class="legend"><span><i style="background:var(--c2)"></i>Fase 2D</span><span><i style="background:var(--c1)"></i>Fase 3D</span></div></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3 style="margin-top:0">A hora do dia é um personagem</h3>
+      <ul class="clean">
+        <li><b>Amanhecer rosa-dourado</b>: nascimento, abertura e final.</li>
+        <li><b>Sol alto, céu azul</b>: o miolo, sombras curtas.</li>
+        <li><b>Entardecer laranja</b>: conflito e rival.</li>
+        <li><b>Noite, chuva ou névoa</b>: perigo.</li>
+        <li><b>Submerso:</b> raios de luz verde-azulados e partículas.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Medidas</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Item</th><th class="num">2D</th><th class="num">3D</th></tr></thead>
+        <tbody>
+          <tr><td>Luz média (0–255)</td><td class="num">85</td><td class="num">118</td></tr>
+          <tr><td>Sombras profundas</td><td class="num">37%</td><td class="num">10%</td></tr>
+          <tr><td>Brilho estourado</td><td class="num">3%</td><td class="num">9,5%</td></tr>
+          <tr><td>Saturação (0–255)</td><td class="num">126</td><td class="num">88</td></tr>
+          <tr><td>Cor (vermelho − azul)</td><td class="num">−21 (frio)</td><td class="num">+4 (terrestre +13 a +32; submarino −40)</td></tr>
+          <tr><td>Vinheta (centro − borda)</td><td class="num">+27 a +47</td><td class="num">−7 a +18</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section id="som">
+  <h2><span class="n">12</span>Som: volume, graves e silêncio</h2>
+  <div class="grid g3">
+    <div class="card stat"><div class="v">−14,3</div><div class="l">LUFS (3D); −14,7 no 2D</div></div>
+    <div class="card stat"><div class="v">2,5 LU</div><div class="l">faixa dinâmica: voz e trilha no mesmo nível</div></div>
+    <div class="card stat"><div class="v">44%</div><div class="l">da energia abaixo de 250 Hz (38–51%)</div></div>
+  </div>
+  <ul class="clean" style="margin-top:12px">
+    <li><b>Sem silêncio:</b> narração contínua e trilha embaixo. As únicas pausas medidas foram 2 de 0,5 s no Mosasaurus.</li>
+    <li><b>Fade-out</b> de 3–4 s no final (queda para −25 a −42 dB).</li>
+    <li>O trecho mais alto costuma estar nos primeiros segundos (gancho) ou numa cena de ação no 2º tempo.</li>
+    <li>Nenhum "drop" de trilha: o drama vem do texto, não da música.</li>
+    <li>Voz masculina grave, calma e constante; subgrave leve em momentos de susto (nascimento, ataque).</li>
+  </ul>
+  <p class="sub">Observação: medi a mistura inteira. Não separei voz de música e não ouvi o áudio; isso é leitura dos números.</p>
+</section>
+
+<section id="grafico">
+  <h2><span class="n">13</span>Resumo gráfico: onde as regras caem</h2>
+  <div class="chart"><div id="chart-rules"></div>
+    <div class="legend"><span><i style="background:var(--c2)"></i>Regras 1/2/3</span><span><i style="background:var(--c3)"></i>Rival entra</span><span><i style="background:var(--c1)"></i>Virada</span><span><i style="background:var(--c5)"></i>"Ninguém sabe"</span></div></div>
+</section>
+
+<section id="temas">
+  <h2><span class="n">14</span>Temas cobertos e caminhos livres</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">Já cobertos (não repita)</h3>
+      <p style="margin:0">Deinosuchus, Livyatan, Titanoboa, Megalodon, Vasuki indicus, Carnotaurus, Dunkleosteus, Utahraptor, Plesiosaurus, Triceratops, Terror Bird, Basilosaurus, Yutyrannus.<br>
+      Do seu Drive: Dragon, Leviathan, Unicorn, Spinosaurus, Mosasaurus, o maior animal voador, Giganotosaurus.</p>
+      <p class="sub" style="margin-top:8px">Padrão: répteis e aves pré-históricos, predadores marinhos gigantes e um lendário de vez em quando.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">5 caminhos livres</h3>
+      <ol style="margin:0;padding-left:20px">
+        <li><b>Megafauna da Era do Gelo</b> (mamute, Smilodon, urso-de-cara-curta, preguiça-gigante)</li>
+        <li><b>Insetos e artrópodes gigantes</b> (Meganeura, Arthropleura)</li>
+        <li><b>Mares antes dos dinossauros</b> (Anomalocaris, Cameroceras, Helicoprion)</li>
+        <li><b>Gigantes herbívoros</b> que sobrevivem sendo grandes (Argentinosaurus, Paraceratherium)</li>
+        <li><b>Lendas com origem real</b> (Kraken, Roc, Grifo, Thunderbird)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="callout"><b>Como ser seu, não cópia:</b> ecossistema brasileiro como cenário (Pantanal, Amazônia, Mata Atlântica), rival local com apelido e marca próprios, "regras" com nome diferente, capa e paleta suas. Tema-piloto sugerido: <b>Purussaurus no Pantanal</b>; os fatos marcados com <code>[verificar]</code> no storyboard precisam de fonte antes de gravar.</div>
+</section>
+
+<section id="regras">
+  <h2><span class="n">15</span>As regras curtas</h2>
+  <p class="sub">Versão completa e numerada em <code>roteiros/regras_roteiro.md</code>.</p>
+  <div class="card" id="rules"></div>
+</section>
+
+<section id="producao">
+  <h2><span class="n">16</span>Como produzir na sua fábrica</h2>
+  <ol class="clean" style="list-style:none;padding:0">
+    <li><b>1. Ideia</b> em <code>ideias/</code> (nome, lugar, rival, 3 regras).</li>
+    <li><b>2. Roteiro</b> em <code>roteiros/</code>: 1.650–1.800 palavras, 8 partes, cada fato com fonte; passar pela lista de conferência.</li>
+    <li><b>3. Narração</b> em <code>audio/</code>: voz grave e constante, −14 LUFS.</li>
+    <li><b>4. WhisperX</b> (<code>whisper/transcrever.py</code>): tempo de cada palavra → onde cortar (um corte a cada ≈ 3,3 s) e legenda palavra a palavra.</li>
+    <li><b>5. Imagens</b> de cada plano em <code>videos/</code> (3D estilizado, mesma ficha de personagem).</li>
+    <li><b>6. Remotion</b> (<code>editor/</code>, 1920×1080, 30 fps): cada plano é uma sequência com movimento programado (≈ 50% pan, 35% zoom in, 12% zoom out, ≤ 5% parado), rótulos de idade e local, cartões, marca d'água e fade-out.</li>
+    <li><b>7. Capa</b> em <code>thumbs/</code>: estilo câmera noturna é a assinatura do modelo, então faça a sua variante.</li>
+  </ol>
+</section>
+
+<section id="limites">
+  <h2><span class="n">17</span>O que está medido e o que é inferência</h2>
+  <ul class="clean">
+    <li><b>Transcrições:</b> 5 vídeos completos via vidIQ. Tempos de marcos com ±5 s. Contagem de palavras e frases só no Deinosuchus inteiro; nos outros quatro, só nas aberturas (~60 s).</li>
+    <li><b>Cortes:</b> detecção automática por mudança de cena; vale ±10% (fusões lentas podem não contar, movimentos rápidos de câmera podem contar a mais).</li>
+    <li><b>Câmera:</b> fluxo óptico estimado; um bicho se movendo também aparece como "pan".</li>
+    <li><b>Áudio:</b> volume, graves e silêncio medidos; voz e música não foram separadas; áudio não ouvido.</li>
+    <li><b>Frases proibidas:</b> a lista reflete o que o canal <i>não</i> usa nos 5 roteiros; é uma escolha de estilo, não uma regra do YouTube.</li>
+    <li><b>Amostra:</b> o canal tem 2 semanas de vida e 14 vídeos longos; os padrões são claros, mas a amostra é pequena.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><div class="wrap">Relatórios completos: <code>canal.md</code> · <code>estilos/ENGENHARIA_REVERSA.md</code> · <code>roteiros/regras_roteiro.md</code> · tabelas por segundo em <code>estilos/analise/</code>.</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('theme');
+  try{var t=localStorage.getItem('theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark' || (root.getAttribute('data-theme')!=='light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next=dark?'light':'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function mmss(s){var m=Math.floor(s/60),r=Math.round(s%60);return m+':'+(r<10?'0':'')+r;}
+  function fmt(n){return n.toLocaleString('pt-BR');}
+  var NS='http://www.w3.org/2000/svg';
+
+  /* ---------- dados ---------- */
+  var views=[
+    ['Deinosuchus',767982],['Livyatan',399908],['Titanoboa',364006],['Megalodon',171295],['Vasuki',140218],
+    ['Carnotaurus',101567],['Dunkleosteus',97459],['Utahraptor',67992],['Plesiosaurus',55721],['Triceratops',51420],
+    ['Terror Bird',43118],['Basilosaurus',35827],['Yutyrannus',24723]
+  ];
+  var vids=[
+    {n:'Deinosuchus',d:631,birth:16,r:[131,238,335],rival:293,low:309,turn:524,myst:571,echo:603,ask:620},
+    {n:'Livyatan',d:618,birth:12,r:[265,357,405],rival:216,low:377,turn:505,myst:568,echo:584,ask:605},
+    {n:'Titanoboa',d:688,birth:22,r:[75,336,368],rival:95,low:307,turn:466,myst:631,echo:665,ask:675},
+    {n:'Megalodon',d:624,birth:16,r:[224,337,406],rival:146,low:194,turn:515,myst:582,echo:600,ask:610},
+    {n:'Vasuki',d:624,birth:22,r:[80,309,377],rival:210,low:245,turn:525,myst:574,echo:607,ask:615}
+  ];
+  var cuts=[
+    ['Unicorn',10.8,'2D'],['Leviathan',9.8,'2D'],['Dragon',12.0,'2D'],
+    ['Mosasaurus',15.4,'3D'],['Giganotosaurus',15.9,'3D'],['Biggest flying',17.9,'3D'],['Carnotaurus',18.0,'3D'],
+    ['Spinosaurus',18.6,'3D'],['Megalodon',18.8,'3D'],['Vasuki',23.4,'3D']
+  ];
+  var parts=[
+    ['Gancho',0,16,'var(--c2)'],['Nascimento',16,60,'var(--c1)'],['Primeiros anos',60,210,'var(--c4)'],
+    ['Meio: rival',210,390,'var(--c3)'],['Maturidade',390,510,'var(--c5)'],['Virada',510,570,'var(--c6)'],
+    ['Mistério',570,600,'var(--c2)'],['Eco+pergunta',600,630,'var(--c1)']
+  ];
+  var sent=[['≤ 6 palavras',31],['7–10',39],['11–19',29],['≥ 20',1]];
+  var light=[
+    ['Luz média (0–255)',84.7,118.1],['Sombras profundas (%)',37.5,10.2],['Brilho estourado (%)',2.8,9.5],['Saturação (0–255)',125.6,88.2]
+  ];
+  var rules=[
+    'Abra no presente, num lugar real e nomeado, com algo estranho. Máximo 16 s.',
+    'Nos 15 s iniciais: 4 a 6 frases, 40–45 palavras. Sem apresentar o canal.',
+    'Vire para "você nasce" em até 25 s.',
+    'Todo tamanho vem comparado a um objeto do dia a dia.',
+    'Narre sempre na 2ª pessoa e no presente.',
+    'Use 5 a 7 marcos de idade, um perigo novo em cada um.',
+    'Três regras de sobrevivência, ditas depois de quase morrer. Nenhuma depois de 66%.',
+    'Um rival com nome e marca física, que entra entre 14% e 46% e te vence uma vez.',
+    'A virada é a revanche, entre 79% e 84%: vence sem matar, em 30–60 s.',
+    'Um humano pequeno aparece no meio e volta com desfecho perto do fim.',
+    '"Ninguém sabe" a 90–93%, com 2–3 dúvidas reais.',
+    'Eco: repita a cena inicial com a última frase trocada.',
+    'Pergunta fixa pelo próximo bicho. Sem pedir inscrição na voz.',
+    'Frase média de 8–9 palavras; 31% até 6; 70% até 10; só 1% acima de 20.',
+    'Cerca de 165–170 palavras por minuto; vídeo de 10:30 = 1.700–1.800 palavras.',
+    'Zero superlativo vazio, zero "galera", zero "imagine", zero pedido de like na fala.',
+    'Cada número com fonte. Auditor aprova antes de gravar.',
+    'Um corte a cada ≈ 3,3 s; câmera quase nunca parada; −14 LUFS, sem silêncio, fade de 3–4 s.'
+  ];
+
+  /* ---------- helpers de gráfico ---------- */
+  function svg(w,h,inner){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" xmlns="'+NS+'" font-family="system-ui,sans-serif">'+inner+'</svg>';}
+  function txt(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" fill="'+(o.fill||'var(--muted)')+'" font-size="'+(o.size||12)+'" text-anchor="'+(o.anchor||'start')+'"'+(o.weight?' font-weight="'+o.weight+'"':'')+'>'+esc(s)+'</text>';}
+
+  /* ---------- views ---------- */
+  (function(){
+    var W=900,rh=26,H=views.length*rh+10,max=views[0][1],lx=120,bw=640,out='';
+    views.forEach(function(v,i){
+      var y=i*rh+4,w=Math.max(2,v[1]/max*bw);
+      out+=txt(lx-8,y+16,v[0],{anchor:'end',fill:'var(--ink)'})+'<rect x="'+lx+'" y="'+y+'" width="'+w+'" height="18" rx="4" fill="'+(i<5?'var(--accent)':'var(--accent2)')+'" opacity="'+(i<5?1:.7)+'"/>'+txt(lx+w+8,y+14,fmt(v[1]),{fill:'var(--ink)'});
+    });
+    document.getElementById('chart-views').innerHTML=svg(W,H,out)+'<div class="legend"><span><i style="background:var(--accent)"></i>Os 5 mais vistos (base do roteiro)</span><span><i style="background:var(--accent2);opacity:.7"></i>Demais</span></div>';
+  })();
+
+  /* ---------- partes ---------- */
+  (function(){
+    var W=900,H=96,x0=10,w=880,T=630,out='';
+    parts.forEach(function(p,i){
+      var x=x0+p[1]/T*w,ww=(p[2]-p[1])/T*w;
+      out+='<rect x="'+x+'" y="14" width="'+(ww-2)+'" height="40" rx="6" fill="'+p[3]+'" opacity=".85"/>';
+      out+=txt(x+ww/2-1,38,(i+1),{anchor:'middle',fill:'#fff',weight:700,size:14});
+      out+=txt(x,72+(i%2)*14,p[0],{size:11,fill:'var(--ink)'});
+    });
+    out+=txt(x0,10,'0:00',{size:11})+txt(x0+w,10,'10:30',{size:11,anchor:'end'});
+    document.getElementById('chart-parts').innerHTML=svg(W,H,out);
+  })();
+
+  /* ---------- linha do tempo ---------- */
+  (function(){
+    var W=900,L=110,R=20,w=W-L-R,rh=54,H=vids.length*rh+44,out='';
+    [0,25,50,75,100].forEach(function(p){var x=L+p/100*w;out+='<line x1="'+x+'" x2="'+x+'" y1="20" y2="'+(H-14)+'" stroke="var(--line)" stroke-dasharray="3 4"/>'+txt(x,14,p+'%',{anchor:'middle',size:11});});
+    var syms={
+      r:function(x,y){return '<path d="M'+x+' '+(y-8)+' L'+(x+8)+' '+y+' L'+x+' '+(y+8)+' L'+(x-8)+' '+y+' Z" fill="var(--c2)"/>';},
+      rival:function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="var(--c3)"/>';},
+      turn:function(x,y){return '<path d="M'+x+' '+(y-10)+' L'+(x+9)+' '+(y+7)+' L'+(x-9)+' '+(y+7)+' Z" fill="var(--c1)"/>';},
+      myst:function(x,y){return '<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" rx="2" fill="var(--c5)"/>';},
+      echo:function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/>';},
+      birth:function(x,y){return '<rect x="'+(x-3)+'" y="'+(y-9)+'" width="6" height="18" rx="2" fill="var(--c4)"/>';}
+    };
+    vids.forEach(function(v,i){
+      var y=44+i*rh;
+      out+=txt(L-10,y+4,v.n,{anchor:'end',fill:'var(--ink)',weight:600});
+      out+='<rect x="'+L+'" y="'+(y-2)+'" width="'+w+'" height="4" rx="2" fill="var(--surface2)"/>';
+      function X(s){return L+s/v.d*w;}
+      out+=syms.birth(X(v.birth),y);
+      v.r.forEach(function(s){out+=syms.r(X(s),y);});
+      out+=syms.rival(X(v.rival),y-18<0?y:y);
+      out+=syms.turn(X(v.turn),y);
+      out+=syms.myst(X(v.myst),y);
+      out+=syms.echo(X(v.echo),y);
+    });
+    document.getElementById('chart-timeline').innerHTML=svg(W,H,out);
+    document.getElementById('legend-timeline').innerHTML=
+      '<span><i style="background:var(--c4)"></i>Você nasce</span><span><i style="background:var(--c2);transform:rotate(45deg)"></i>Regra 1/2/3</span><span><i style="background:var(--c3);border-radius:50%"></i>Rival entra</span><span><i style="background:var(--c1);clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Virada (revanche)</span><span><i style="background:var(--c5)"></i>"Ninguém sabe"</span><span><i style="border:2px solid var(--ink);background:none;border-radius:50%"></i>Eco</span>';
+    var tb='';
+    vids.forEach(function(v){
+      function c(s){return '<td class="num">'+mmss(s)+' <span style="color:var(--muted)">('+Math.round(s/v.d*100)+'%)</span></td>';}
+      tb+='<tr><td><b>'+v.n+'</b></td><td class="num">'+mmss(v.d)+'</td><td class="num">'+mmss(v.birth)+'</td>'+c(v.r[0])+c(v.r[1])+c(v.r[2])+c(v.rival)+c(v.low)+c(v.turn)+c(v.myst)+c(v.echo)+c(v.ask)+'</tr>';
+    });
+    document.getElementById('tbl-times').innerHTML=tb;
+  })();
+
+  /* ---------- frases ---------- */
+  (function(){
+    var W=900,H=sent.length*40+10,out='',lx=120,bw=640;
+    sent.forEach(function(s,i){
+      var y=i*40+6,w=s[1]/40*bw;
+      out+=txt(lx-8,y+18,s[0],{anchor:'end',fill:'var(--ink)'})+'<rect x="'+lx+'" y="'+y+'" width="'+Math.max(3,w)+'" height="26" rx="5" fill="var(--accent2)"/>'+txt(lx+Math.max(3,w)+8,y+18,s[1]+'% das frases',{fill:'var(--ink)'});
+    });
+    document.getElementById('chart-sent').innerHTML=svg(W,H,out);
+  })();
+
+  /* ---------- cortes ---------- */
+  (function(){
+    var W=900,rh=28,H=cuts.length*rh+10,lx=130,bw=660,max=26,out='';
+    cuts.forEach(function(c,i){
+      var y=i*rh+4,w=c[1]/max*bw;
+      out+=txt(lx-8,y+16,c[0],{anchor:'end',fill:'var(--ink)'})+'<rect x="'+lx+'" y="'+y+'" width="'+w+'" height="18" rx="4" fill="'+(c[2]==='2D'?'var(--c2)':'var(--c1)')+'"/>'+txt(lx+w+8,y+14,c[1].toString().replace('.',',')+' / min',{fill:'var(--ink)'});
+    });
+    document.getElementById('chart-cuts').innerHTML=svg(W,H,out);
+  })();
+
+  /* ---------- câmera ---------- */
+  (function(){
+    var W=900,rh=46,H=2*rh+10,lx=110,bw=720,out='',cols=['var(--c1)','var(--c2)','var(--c3)','var(--c5)'];
+    var data=[['Fase 2D',[26.6,26.4,13.4,33.6]],['Fase 3D',[48.4,34.4,13.1,4.0]]];
+    data.forEach(function(d,i){
+      var y=i*rh+6,x=lx;
+      out+=txt(lx-8,y+22,d[0],{anchor:'end',fill:'var(--ink)',weight:600});
+      d[1].forEach(function(v,k){
+        var w=v/100*bw;
+        out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" fill="'+cols[k]+'" '+(k===0?'rx="5"':'')+'/>';
+        if(w>34) out+=txt(x+w/2,y+20,Math.round(v)+'%',{anchor:'middle',fill:'#fff',weight:700});
+        x+=w;
+      });
+    });
+    document.getElementById('chart-cam').innerHTML=svg(W,H,out);
+  })();
+
+  /* ---------- luz ---------- */
+  (function(){
+    var W=900,rh=60,H=light.length*rh+10,lx=170,bw=600,out='',mx=[140,40,12,140];
+    light.forEach(function(l,i){
+      var y=i*rh+4;
+      out+=txt(lx-8,y+16,l[0],{anchor:'end',fill:'var(--ink)'});
+      var w1=l[1]/mx[i]*bw,w2=l[2]/mx[i]*bw;
+      out+='<rect x="'+lx+'" y="'+y+'" width="'+w1+'" height="16" rx="4" fill="var(--c2)"/>'+txt(lx+w1+8,y+12,l[1].toString().replace('.',','),{fill:'var(--ink)'});
+      out+='<rect x="'+lx+'" y="'+(y+22)+'" width="'+w2+'" height="16" rx="4" fill="var(--c1)"/>'+txt(lx+w2+8,y+34,l[2].toString().replace('.',','),{fill:'var(--ink)'});
+    });
+    document.getElementById('chart-light').innerHTML=svg(W,H,out);
+  })();
+
+  /* ---------- resumo das regras (faixas de posição) ---------- */
+  (function(){
+    var W=900,rh=44,L=170,w=690,out='';
+    var bands=[
+      ['Regra 1',9,43,'var(--c2)'],['Regra 2',38,58,'var(--c2)'],['Regra 3',53,66,'var(--c2)'],
+      ['Rival entra',14,46,'var(--c3)'],['Virada',79,84,'var(--c1)'],['"Ninguém sabe"',90,93,'var(--c5)']
+    ];
+    var H=bands.length*rh+34;
+    [0,25,50,75,100].forEach(function(p){var x=L+p/100*w;out+='<line x1="'+x+'" x2="'+x+'" y1="22" y2="'+(H-8)+'" stroke="var(--line)" stroke-dasharray="3 4"/>'+txt(x,14,p+'% do vídeo',{anchor:'middle',size:11});});
+    bands.forEach(function(b,i){
+      var y=30+i*rh,x=L+b[1]/100*w,ww=(b[2]-b[1])/100*w;
+      out+=txt(L-10,y+17,b[0],{anchor:'end',fill:'var(--ink)',weight:600})+'<rect x="'+x+'" y="'+y+'" width="'+Math.max(ww,6)+'" height="22" rx="5" fill="'+b[3]+'"/>'+txt(x+Math.max(ww,6)+8,y+16,b[1]+'–'+b[2]+'%',{fill:'var(--ink)'});
+    });
+    document.getElementById('chart-rules').innerHTML=svg(W,H,out);
+  })();
+
+  /* ---------- regras ---------- */
+  document.getElementById('rules').innerHTML=rules.map(function(r,i){return '<div class="rule"><b class="num">'+(i+1)+'</b><span>'+esc(r)+'</span></div>';}).join('');
+})();
+</script>
+</body>
+</html>
