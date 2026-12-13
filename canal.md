@@ -43,9 +43,10 @@ O seu Drive também traz "What If a … Was Born Today" de **Dragon, Leviathan, 
 8. **Eco da abertura + pergunta de comentário:** repete a primeira frase, agora com final invertido ("é sua"), e termina com "Which creature should be born today next?" (alimenta os próximos temas).
 - Sem capítulos na descrição; sem cartela de patrocinador.
 
-**Tipo de animação** (quadros dos seus 10 vídeos + capas)
-- **2D vetorial plano**, cenário em camadas com paralaxe lenta, céu em degradê, sol com brilho, humanos como **bonecos de palito** com chapéu/boné coloridos, animais cartunescos de linha limpa.
-- **Legenda palavra a palavra** no terço inferior, rótulos pequenos tipo etiqueta ("DAY 1", "OLD FEMALE", "A REAL FOAL"), cartões de dados tipo ficha ("SURVIVAL TEST" com barras de tamanho/velocidade/armas), placas e anos grandes em tela cheia ("2016").
+**Tipo de animação** (quadros dos seus 10 vídeos + capas). O canal tem **duas fases**:
+- **Fase 1 (Dragon, Leviathan, Unicorn; 24 fps):** **2D vetorial plano**, cenário em camadas com paralaxe lenta, céu em degradê, sol com brilho, humanos como **bonecos de palito**, animais cartunescos de linha limpa, **legenda palavra a palavra** no terço inferior.
+- **Fase 2, atual (os outros 7; 30 fps):** **3D estilizado** (cenário e animal em render tipo jogo, luz direcional com raios de sol, reflexos na água, bonecos humanos simples e coloridos), marca d'água `@now_born`, rótulos `AGE n · you're X metres long` e de local, cartões infográficos em fundo claro. Os vídeos mais novos são os 3D: **este é o alvo de replicação**. Detalhes e números em `estilos/ENGENHARIA_REVERSA.md`.
+- Em ambas: rótulos pequenos tipo etiqueta ("DAY 1", "OLD FEMALE"), cartões de dados tipo ficha ("SURVIVAL TEST" com barras de tamanho/velocidade/armas), placas e anos grandes em tela cheia ("2016"), e tela final "Which creature should be born today next?".
 - Capa totalmente diferente do vídeo: **imagem de câmera de trilha noturna** (P&B, "CAM 02 9°C 04:51 AM"), a criatura gigante ao lado do animal moderno, 2 palavras em **caixa alta vermelha** com contorno branco ("WRONG GATOR", "ORCA LUNCH?", "ORCAS RUN").
 
 **Tom**
